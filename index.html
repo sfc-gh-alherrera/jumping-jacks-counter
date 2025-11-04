@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jumping Jacks Counter</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏃‍♂️ Jumping Jacks Counter</h1>
+        </header>
+        
+        <main>
+            <div class="video-container">
+                <video id="input_video" autoplay muted playsinline></video>
+                <canvas id="output_canvas"></canvas>
+                <div class="pose-overlay" id="pose_overlay"></div>
+            </div>
+            
+            <div class="controls-panel">
+                <div class="counter-display">
+                    <div class="counter-circle">
+                        <span id="jumpingJacksCount">0</span>
+                        <div class="counter-label">Jumping Jacks</div>
+                    </div>
+                </div>
+                
+                <div class="control-buttons">
+                    <button id="startBtn" class="btn btn-primary">Start</button>
+                    <button id="pauseBtn" class="btn btn-secondary" disabled>Pause</button>
+                    <button id="resetBtn" class="btn btn-danger">Reset</button>
+                </div>
+                
+                <div class="status-panel">
+                    <div class="status-item">
+                        <span class="status-label">Status:</span>
+                        <span id="status" class="status-value">Ready</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Position:</span>
+                        <span id="position" class="status-value">Unknown</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Confidence:</span>
+                        <span id="confidence" class="status-value">0%</span>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h3>Instructions:</h3>
+                    <ul>
+                        <li>Stand in front of your camera</li>
+                        <li>Make sure your whole body is visible</li>
+                        <li>Click "Start" to begin counting</li>
+                        <li>Perform jumping jacks with arms going above your head</li>
+                        <li>The app will automatically detect and count your jumping jacks</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Powered by MediaPipe • Made with ❤️</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
